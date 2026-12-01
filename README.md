@@ -84,7 +84,7 @@ Proyek ini hanya dipakai dari satu perangkat, jadi lock di extension sudah menja
 
 ## Deploy ke Vercel
 
-1. Push repo ini ke GitHub, lalu import di [vercel.com/new](https://vercel.com/new). Tidak perlu setting build apa pun.
+1. Push repo ini ke GitHub, lalu import di [vercel.com/new](https://vercel.com/new). Tidak perlu setting build apa pun: `"framework": null` di [vercel.json](vercel.json) mencegah Vercel memakai preset Express, yang mencari entrypoint di `src/` dan mengabaikan [api/index.ts](api/index.ts). Kalau di **Settings → Build and Deployment** Framework Preset masih tertulis "Express", ganti ke "Other".
 2. Di **Settings → Environment Variables**, isi minimal `GEMINI_API_KEY` (atau `GEMINI_API_KEY1`, `GEMINI_API_KEY2`, ...) dan `API_KEY`. Variabel lain ada di [.env.example](.env.example).
 3. Deploy, lalu cek `https://<project>.vercel.app/health`.
 
