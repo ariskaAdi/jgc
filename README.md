@@ -88,6 +88,8 @@ Proyek ini hanya dipakai dari satu perangkat, jadi lock di extension sudah menja
 2. Di **Settings → Environment Variables**, isi minimal `GEMINI_API_KEY` (atau `GEMINI_API_KEY1`, `GEMINI_API_KEY2`, ...) dan `API_KEY`. Variabel lain ada di [.env.example](.env.example).
 3. Deploy, lalu cek `https://<project>.vercel.app/health`.
 
+Halaman `/` ([public/index.html](public/index.html)) berisi panduan install dan tombol download extension. Saat build, `npm run build` ([scripts/build-extension.mjs](scripts/build-extension.mjs)) membuat `public/aibot-extension.zip` yang sudah berisi `config.js` dengan `API_KEY` dan URL produksi Vercel. **Zip ini bisa di-download siapa saja, jadi siapa pun yang memegangnya bisa memakai API kamu.** Kalau key bocor, ganti `API_KEY` di Vercel lalu redeploy, dan extension lama otomatis berhenti bekerja. URL di zip bisa di-override dengan env `EXTENSION_API_BASE_URL`.
+
 Atau lewat CLI: `npx vercel` lalu `npx vercel --prod`.
 
 Durasi maksimal fungsi diatur 40 detik di [vercel.json](vercel.json).
@@ -99,6 +101,8 @@ Isi `GEMINI_API_KEY1`, `GEMINI_API_KEY2`, dan seterusnya. [GeminiKeyPool](src/ai
 Kuota Gemini dihitung **per project, bukan per key**. Rotasi hanya menambah kuota jika tiap key berasal dari project Google Cloud yang berbeda.
 
 ## Browser extension
+
+Cara termudah: buka `https://<project>.vercel.app/`, download zip, lalu ikuti langkah di halaman itu. Untuk development dari folder `extension/` langsung:
 
 1. Salin `extension/config.example.js` menjadi `extension/config.js`, lalu isi `apiBaseUrl` (URL Vercel) dan `apiKey`.
 2. Chrome: `chrome://extensions` → aktifkan Developer mode → **Load unpacked** → pilih folder `extension/`.

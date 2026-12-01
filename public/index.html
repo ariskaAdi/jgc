@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aibot: Install Extension</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    h1 span { color: #58a6ff; }
+    .subtitle { color: #8b949e; margin-bottom: 2rem; font-size: 0.95rem; }
+    .browser-badge {
+      display: inline-block;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+      color: #58a6ff;
+      margin-bottom: 1.5rem;
+    }
+    ol { padding-left: 1.4rem; }
+    ol li { margin-bottom: 1rem; line-height: 1.6; color: #c9d1d9; }
+    ol li code {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #79c0ff;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background: #238636;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #2ea043; }
+    .note code { background:#21262d; border:1px solid #30363d; border-radius:4px; padding:0.1rem 0.3rem; font-size:0.85rem; color:#79c0ff; }
+    .note {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1rem;
+      background: #161b22;
+      border-left: 3px solid #58a6ff;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      color: #8b949e;
+    }
+    #steps-firefox { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Install <span>aibot</span> Extension</h1>
+    <p class="subtitle">Blok teks atau screenshot soal &rarr; jawaban AI muncul langsung</p>
+
+    <div class="browser-badge" id="browser-label">Mendeteksi browser...</div>
+
+    <!-- Chrome / Edge -->
+    <div id="steps-chrome">
+      <ol>
+        <li>Klik tombol <strong>Download Extension</strong> di bawah &rarr; ekstrak ZIP.</li>
+        <li>Salin URL extensions lalu paste di address bar:
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <code id="ext-url-chrome">chrome://extensions</code>
+            <button onclick="copyExtUrl(this)" style="background:#21262d;border:1px solid #30363d;color:#58a6ff;border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer;">Salin</button>
+          </div>
+        </li>
+        <li>Aktifkan <strong>Developer mode</strong> (pojok kanan atas).</li>
+        <li>Klik <strong>Load unpacked</strong> &rarr; pilih folder hasil ekstrak.</li>
+        <li>Ikon aibot muncul di toolbar &rarr; ekstensi siap dipakai.</li>
+        <li>Buka halaman manapun, blok teks, klik tombol <strong>What is this?</strong><br>Untuk soal bergambar, tekan <code>Ctrl+Shift+Y</code> untuk screenshot.</li>
+      </ol>
+    </div>
+
+    <!-- Firefox -->
+    <div id="steps-firefox">
+      <ol>
+        <li>Klik tombol <strong>Download Extension</strong> di bawah &rarr; simpan file ZIP.</li>
+        <li>Salin URL lalu paste di address bar:
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <code>about:debugging#/runtime/this-firefox</code>
+            <button onclick="copyExtUrl(this)" style="background:#21262d;border:1px solid #30363d;color:#58a6ff;border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer;">Salin</button>
+          </div>
+        </li>
+        <li>Klik <strong>Load Temporary Add-on...</strong></li>
+        <li>Pilih file <code>manifest.json</code> di dalam folder ekstrak.</li>
+        <li>Ekstensi aktif sampai Firefox ditutup &rarr; ulangi langkah ini setiap sesi.</li>
+        <li>Blok teks di halaman manapun, klik tombol <strong>What is this?</strong><br>Untuk soal bergambar, tekan <code>Ctrl+Shift+Y</code> untuk screenshot.</li>
+      </ol>
+    </div>
+
+    <a class="btn" href="/aibot-extension.zip" download>&#8595; Download Extension</a>
+
+    <div class="note">
+      Shortcut screenshot bisa diubah di <code>chrome://extensions/shortcuts</code> (Firefox: <code>about:addons</code> &rarr; ikon gerigi &rarr; Manage Extension Shortcuts).
+    </div>
+  </div>
+
+  <script>
+    var isEdge = navigator.userAgent.indexOf('Edg') !== -1;
+    var isFirefox = navigator.userAgent.indexOf('Firefox') !== -1;
+
+    (function () {
+      var label = document.getElementById('browser-label');
+      var chromeSteps = document.getElementById('steps-chrome');
+      var firefoxSteps = document.getElementById('steps-firefox');
+      var extUrlEl = document.getElementById('ext-url-chrome');
+
+      if (isFirefox) {
+        label.textContent = 'Browser terdeteksi: Firefox';
+        chromeSteps.style.display = 'none';
+        firefoxSteps.style.display = 'block';
+      } else if (isEdge) {
+        label.textContent = 'Browser terdeteksi: Microsoft Edge';
+        if (extUrlEl) extUrlEl.textContent = 'edge://extensions';
+      } else {
+        label.textContent = 'Browser terdeteksi: Chrome';
+      }
+    })();
+
+    function copyExtUrl(btn) {
+      var el = btn.parentElement.querySelector('code');
+      if (!el) return;
+      var url = el.textContent;
+
+      // Seleksi teks dulu agar selalu terlihat (tidak butuh izin)
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+
+      function onSuccess() {
+        sel.removeAllRanges();
+        btn.textContent = 'Tersalin!';
+        setTimeout(function () { btn.textContent = 'Salin'; }, 1500);
+      }
+      function onFail() {
+        // Teks sudah terseleksi — beri tahu user tekan Ctrl+C
+        btn.textContent = 'Tekan Ctrl+C';
+        setTimeout(function () { btn.textContent = 'Salin'; sel.removeAllRanges(); }, 2500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(onSuccess).catch(function () {
+          try { document.execCommand('copy'); onSuccess(); } catch (e) { onFail(); }
+        });
+      } else {
+        try { document.execCommand('copy'); onSuccess(); } catch (e) { onFail(); }
+      }
+    }
+  </script>
+</body>
+</html>
