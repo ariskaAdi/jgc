@@ -51,7 +51,7 @@ export class Config {
 
     const gemini: GeminiSettings = {
       apiKeys: geminiKeys,
-      model: env.GEMINI_MODEL || 'gemini-2.5-flash',
+      model: env.GEMINI_MODEL || 'gemini-3.5-flash',
       timeoutMs: Config.int(env.GEMINI_TIMEOUT_SECONDS, 20) * 1000,
     };
 
@@ -59,7 +59,7 @@ export class Config {
     const groq: GroqSettings | null = env.GROQ_API_KEY
       ? {
           apiKey: env.GROQ_API_KEY,
-          model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
+          model: env.GROQ_MODEL || 'openai/gpt-oss-20b',
           visionModel: visionModel.toLowerCase() === 'off' ? null : visionModel,
           timeoutMs: Config.int(env.GROQ_TIMEOUT_SECONDS, 10) * 1000,
         }

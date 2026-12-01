@@ -9,7 +9,7 @@ describe('Config.fromEnv', () => {
 
   it('memakai nilai default', () => {
     const config = Config.fromEnv({ GEMINI_API_KEY: 'g', API_KEY: 'k' });
-    expect(config.gemini).toEqual({ apiKeys: ['g'], model: 'gemini-2.5-flash', timeoutMs: 20_000 });
+    expect(config.gemini).toEqual({ apiKeys: ['g'], model: 'gemini-3.5-flash', timeoutMs: 20_000 });
     expect(config.groq).toBeNull();
     expect(config.logLevel).toBe('info');
     expect(config.requestHoldMs).toBe(30_000);
@@ -39,7 +39,7 @@ describe('Config.fromEnv', () => {
     const config = Config.fromEnv({ GEMINI_API_KEY: 'g', API_KEY: 'k', GROQ_API_KEY: 'q', GROQ_TIMEOUT_SECONDS: '10' });
     expect(config.groq).toEqual({
       apiKey: 'q',
-      model: 'llama-3.1-8b-instant',
+      model: 'openai/gpt-oss-20b',
       visionModel: 'qwen/qwen3.8-27b',
       timeoutMs: 10_000,
     });
