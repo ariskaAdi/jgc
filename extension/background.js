@@ -95,9 +95,16 @@ function compressAndSend(l, tabId, dataUrl) {
     });
 }
 
+// Kirim screenshot ke content script; callback(true) hanya jika content script membalas { ok: true }.
+function deliverScreenshot(tabId, dataUrl, callback) {
+  api.tabs.sendMessage(tabId, { type: 'AIBOT_SCREENSHOT', dataUrl: dataUrl }, function (res) {
+    callback(!api.runtime.lastError && !!res && res.ok === true);
+  });
+}
+
 function sendOrInject(l, tabId, dataUrl) {
-  api.tabs.sendMessage(tabId, { type: 'AIBOT_SCREENSHOT', dataUrl: dataUrl }, function () {
-    if (!api.runtime.lastError) return;
+  deliverScreenshot(tabId, dataUrl, function (delivered) {
+    if (delivered) return; // content script akan mengirim AIBOT_ASK_IMAGE memakai lock ini
 
     // Content script belum jalan di tab ini — inject dulu lalu retry
     Promise.all([
@@ -105,7 +112,12 @@ function sendOrInject(l, tabId, dataUrl) {
       api.scripting.insertCSS({ target: { tabId: tabId }, files: ['style.css'] }),
     ]).then(function () {
       setTimeout(function () {
-        api.tabs.sendMessage(tabId, { type: 'AIBOT_SCREENSHOT', dataUrl: dataUrl });
+        deliverScreenshot(tabId, dataUrl, function (ok) {
+          if (ok) return;
+          // Tanpa ini lock tertahan 35 detik dan semua request berikutnya ditolak
+          console.error('aibot: screenshot tidak sampai ke halaman; refresh tab lalu coba lagi');
+          release(l);
+        });
       }, 150);
     }).catch(function (err) {
       console.error('aibot: inject failed', err);

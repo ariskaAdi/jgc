@@ -233,9 +233,12 @@
   // ── Screenshot listener ───────────────────────────────────────
 
   var runtimeAPI = (typeof browser !== 'undefined' ? browser : chrome).runtime;
-  runtimeAPI.onMessage.addListener(function (msg) {
+  runtimeAPI.onMessage.addListener(function (msg, _sender, sendResponse) {
     if (msg.type === 'AIBOT_SCREENSHOT' && msg.dataUrl) {
       showPopup(null, msg.dataUrl);
+      // Wajib dibalas: tanpa balasan, Chrome mengisi runtime.lastError di pengirim
+      // dan background mengira content script belum ada lalu mengirim screenshot dua kali.
+      sendResponse({ ok: true });
     }
   });
 

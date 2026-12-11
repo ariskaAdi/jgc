@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "aibot",
   "version": "2.0.0",
-  "description": "Blok teks di halaman manapun → jawaban AI langsung",
+  "description": "browser extension",
   "permissions": ["storage", "clipboardWrite", "activeTab", "scripting"],
   "host_permissions": ["https://*.vercel.app/*"],
   "background": {
@@ -21,7 +21,7 @@
         "default": "Ctrl+Shift+Y",
         "mac": "Command+Shift+Y"
       },
-      "description": "Screenshot & tanya AI"
+      "description": "Screenshot"
     }
   },
   "content_scripts": [
